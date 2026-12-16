@@ -3,7 +3,7 @@
 /*MySQL Code*/
 $servername = "localhost";
 $username = "root";
-$password = "";
+$password = getenv('RAFFLE_DB_PASSWORD') ?: '';
 $dbname = "myDB";
 
 // Create connection

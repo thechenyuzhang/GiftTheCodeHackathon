@@ -2,7 +2,7 @@
 /*MySQL Code*/
 $servername = "localhost";
 $username = "root";
-$password = "test";
+$password = getenv('RAFFLE_DB_PASSWORD') ?: '';
 $dbname = "myDB";
 $user_id = $_POST['email'];
 $user_pwd = $_POST['password'];
