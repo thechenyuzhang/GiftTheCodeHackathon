@@ -1,37 +1,31 @@
-# Gift the Code · Second Harvest raffle intake
+# Gift the Code · From a raffle sheet to a buyer list
 
-The 2016 hackathon challenge was to reduce manual transcription of raffle information for Second Harvest. This prototype connects buyer intake, campaign views and an organizer dashboard.
+Our seven-person team worked with Second Harvest at Capital One's 2016 Gift the Code Hackathon. We wanted volunteers to record raffle information once and let campaign leads and organizers use it without retyping it.
 
-![Buyer import form with example addresses](docs/previews/buyer-form.png)
+The current [buyer form](addbuyers.html#L86-L98) names the email field, accepts multiple addresses and uses a multipart POST for CSV uploads. Those details matter to the person responsible for the next step.
 
-Our seven-person team worked with Second Harvest during Capital One's Gift the Code Hackathon. The design challenge was to make a busy volunteer's first pass at collecting information useful to the people who would later organize the records.
+![Buyer intake with sample addresses](docs/previews/buyer-form.png)
 
-## Follow one fictional raffle entry
+## Follow one fictional address
 
-Imagine an organizer receiving a handwritten buyer record for a community fundraiser. Every extra transcription step offers another opportunity to misspell a name or count the same entry twice. The prototype separates the place where information enters the system from the screens where people review it.
-
-| View | Question to ask |
+| Handoff | What the archive shows |
 |---|---|
-| Buyer intake | Which fields does a volunteer need to provide? |
-| Campaign dashboard | Can a campaign lead see what belongs to their campaign? |
-| Organizer dashboard | Can the organizer reconcile the overall figures? |
+| Volunteer | The form accepts `buyer@example.org` or a CSV of email addresses. |
+| Import | [The PHP example](upload.php#L253-L300) reads a fixed, multi-column seller file. The form and importer expect different records. |
+| Campaign lead | [The champion view](Championdash.html) presents ticket and buyer totals. |
+| Organizer | [The Second Harvest view](Secondharvestdash.html) presents event and sales totals. |
 
-Use invented records for any demonstration. A useful next test would import the same fictional row twice in an isolated database and inspect both dashboard totals. That experiment would test duplicate handling, which the static preview cannot establish.
+The screens describe the intended handoff. Proving it works would require connecting the buyer import, submitting the same synthetic row twice in isolation and checking both totals. Time per entry and correction rates against manual entry would show whether it saved volunteers work.
 
-## Implementation
-
-Start at [buyer intake](addbuyers.html), inspect [the champion dashboard](Championdash.html) and compare [the organizer view](Secondharvestdash.html). [The PHP import code](upload.php) is a separate backend artifact. The generic [form gallery](forms.html) demonstrates controls.
-
-For a safe walkthrough, serve the static pages only and open `/addbuyers.html`. Do not enter donor information. The historical PHP scripts now read `RAFFLE_DB_PASSWORD` from the environment. Database setup and imports require a disposable test database.
-
-## Run locally
+<details>
+<summary>Preview the forms without submitting data</summary>
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-## Verification and limits
+Open `http://127.0.0.1:8000/addbuyers.html` on localhost. The buyer page and [form gallery](forms.html) opened in Chromium without the earlier chart and date-picker initialization errors. No records were submitted, imported or emailed.
 
-The buyer page and form gallery opened in Chromium without the earlier chart and date-picker initialization errors. No records were submitted, imported or emailed.
+Use fictional data and keep the PHP and email paths inactive during a static preview. The historical database scripts read `RAFFLE_DB_PASSWORD` from the environment. An import test would need a separate disposable database.
 
-The main contribution of the prototype is the proposed handoff between roles. To claim a reduction in administrative work, a follow-up would need to compare time per entry and correction rates against the original manual process.
+</details>
